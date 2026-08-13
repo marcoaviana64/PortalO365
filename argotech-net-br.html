@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>argotech.net.br — Todas as Contas</title>
+<style>
+:root{
+  --navy:#1F3864; --navy-light:#2E4E8C; --blue-pale:#D9E2F3;
+  --green:#2E7D32; --green-pale:#E4F3E6; --red:#C0392B; --red-pale:#FBE4E1;
+  --amber:#B8860B; --amber-pale:#FBF1D8;
+  --grey-text:#595959; --grey-line:#E3E3E3; --bg:#F4F6FA;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:#1a1a1a;}
+header{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:26px 40px;}
+header h1{margin:0 0 4px 0;font-size:23px;font-weight:700;}
+header p{margin:0;font-size:13px;color:#C9D6EE;}
+header a.back{color:#C9D6EE;text-decoration:none;font-size:13px;font-weight:600;}
+header a.back:hover{color:#fff;}
+main{padding:26px 40px 60px;max-width:1450px;margin:0 auto;}
+.card{background:#fff;border-radius:10px;border:1px solid var(--grey-line);padding:20px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);margin-bottom:20px;}
+.card h2{margin:0 0 14px 0;font-size:15px;color:var(--navy);font-weight:700;}
+.card h2 span{font-weight:400;color:var(--grey-text);font-size:12px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--grey-line);}
+th{background:var(--blue-pale);color:var(--navy);font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:.02em;position:sticky;top:0;}
+tbody tr:hover{background:#F8FAFD;}
+td.num, th.num{text-align:center;}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.badge.ok{background:var(--green-pale);color:var(--green);}
+.badge.bad{background:var(--red-pale);color:var(--red);}
+.badge.guest{background:var(--amber-pale);color:var(--amber);}
+.chip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:600;
+  background:var(--blue-pale);color:var(--navy);margin:1px 3px 1px 0;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px;}
+.kpi{background:#fff;border-radius:10px;padding:16px 14px;border:1px solid var(--grey-line);
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);}
+.kpi .label{font-size:11.5px;color:var(--grey-text);font-weight:600;text-transform:uppercase;
+  letter-spacing:.02em;margin-bottom:6px;}
+.kpi .value{font-size:26px;font-weight:700;color:var(--navy);}
+.kpi .sub{font-size:11.5px;color:var(--grey-text);margin-top:4px;}
+.kpi.alert .value{color:var(--green);}
+.kpi.alert.bad .value{color:var(--red);}
+footer{max-width:1450px;margin:0 auto;padding:0 40px 40px;font-size:11.5px;color:var(--grey-text);}
+footer ul{margin:6px 0 0 18px;padding:0;}
+footer li{margin-bottom:4px;}
+.badge.ok{background:var(--green-pale);color:var(--green);}
+.domain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+.domain-card{background:#fff;border-radius:12px;border:1px solid var(--grey-line);padding:22px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);text-decoration:none;color:inherit;display:block;
+  transition:transform .12s ease, box-shadow .12s ease;cursor:pointer;}
+.domain-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,56,100,0.14);
+  border-color:var(--navy-light);}
+.domain-card h3{margin:0 0 14px 0;font-size:17px;color:var(--navy);display:flex;
+  align-items:center;justify-content:space-between;word-break:break-all;}
+.domain-card h3 .arrow{color:var(--navy-light);font-size:18px;flex-shrink:0;margin-left:6px;}
+.domain-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.domain-stat .n{font-size:22px;font-weight:700;color:var(--navy);}
+.domain-stat .l{font-size:11px;color:var(--grey-text);text-transform:uppercase;letter-spacing:.02em;}
+.bar{height:8px;border-radius:5px;background:var(--blue-pale);overflow:hidden;margin-top:4px;}
+.bar > div{height:100%;background:var(--navy-light);}
+.domain-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--grey-line);}
+.domain-card .foot .l{font-size:11px;color:var(--grey-text);text-transform:none;letter-spacing:normal;}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+.toolbar input, .toolbar select{padding:8px 12px;border:1px solid var(--grey-line);border-radius:7px;
+  font-family:Arial, sans-serif;font-size:13px;}
+.toolbar input{flex:1;min-width:220px;}
+.company-footer{
+  max-width:1450px;margin:24px auto 0;padding:16px 40px;
+  border-top:2px solid var(--navy);
+  font-size:12px;color:var(--navy);font-weight:700;
+  text-align:center;letter-spacing:.02em;
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; Voltar ao painel completo</a>
+  <h1 style="margin-top:8px;">argotech.net.br</h1>
+  <p>Inventário completo Microsoft 365 &middot; Gerado em 13/08/2026</p>
+</header>
+<main>
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="card">
+    <h2>Lista completa de contas <span id="countTag"></span></h2>
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Buscar por nome, login, departamento, cargo ou licença...">
+      <select id="statusFilter">
+        <option value="">Todos os status</option>
+        <option value="Ativa">Ativa</option>
+        <option value="Bloqueada">Bloqueada</option>
+      </select>
+      <select id="licFilter">
+        <option value="">Com ou sem licença</option>
+        <option value="com">Com licença</option>
+        <option value="sem">Sem licença</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="accTable">
+        <thead>
+          <tr>
+            <th>Nome</th><th>Login</th><th>Departamento</th><th>Cargo</th>
+            <th class="num">Status</th><th>Licenças</th><th class="num">Qtd.</th>
+          </tr>
+        </thead>
+        <tbody id="accBody"></tbody>
+        <tfoot><tr id="totalRow" style="font-weight:700;background:#F8FAFD;"></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>
+  <strong>Observações</strong>
+  <ul>
+    <li>Este painel mostra <strong>todas</strong> as contas deste domínio, sem filtro de licença gratuita ou de conta de convidado.</li>
+    <li>Contas de convidado (#EXT# no login) aparecem com a etiqueta "convidado".</li>
+  </ul>
+</footer>
+<div class="company-footer">Nervia Tecnologia de Informação</div>
+<script>
+const D = {"total": 94, "licensed": 41, "unlicensed": 53, "active": 56, "blocked": 38, "guests": 0, "accounts": [{"nome": "Alexandre Augusto", "login": "alexandre.augusto@argotech.net.br", "departamento": "SCS", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-10-22"}, {"nome": "Alexandre Xavier", "login": "alexandre.xavier@argotech.net.br", "departamento": "SAP", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-04-25"}, {"nome": "Allan Andrade", "login": "allan.andrade@argotech.net.br", "departamento": "SWS", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-02-29"}, {"nome": "Amanda Alexandre", "login": "amanda.alexandre@argotech.net.br", "departamento": "SCS", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-02-11"}, {"nome": "Ana Rosa", "login": "ana.rosa@argotech.net.br", "departamento": "SAS", "cargo": "Líder Fin", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2026-03-16"}, {"nome": "Andreia Pontes", "login": "andreia.pontes@argotech.net.br", "departamento": "SWS", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-08-19"}, {"nome": "Beatriz Silva", "login": "beatriz.silva@argotech.net.br", "departamento": "BVS", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-08-19"}, {"nome": "Bernardo Cunha", "login": "bernardo.cunha@argotech.net.br", "departamento": "SVB", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-07-17"}, {"nome": "Bot - ArgoTech", "login": "bot@argotech.net.br", "departamento": "Holding - ArgoTech", "cargo": "Bot", "status": "Ativa", "licencas": "Microsoft Power Automate Free+Microsoft Fabric (Free)+Microsoft 365 Business Basic", "qtd": 3, "convidado": false, "criada": "2025-02-19"}, {"nome": "Bruna Ferrarezi", "login": "bruna.ferrarezi@argotech.net.br", "departamento": "SVB", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-08-19"}, {"nome": "Bruno Guarnieri", "login": "bruno.guarnieri@argotech.net.br", "departamento": "BVS", "cargo": "Líder OP", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-04-30"}, {"nome": "Carla Maria", "login": "carla.maria@argotech.net.br", "departamento": "SVB", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Carlos Alessandro", "login": "carlos.alessandro@argotech.net.br", "departamento": "SWS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Carlos Santos", "login": "carlos.santos@argotech.net.br", "departamento": "SVB", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-07-08"}, {"nome": "Carolina Raposo", "login": "carolina.raposo@argotech.net.br", "departamento": "SCS", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-08-19"}, {"nome": "Charles Nascimento", "login": "charles.nascimento@argotech.net.br", "departamento": "SVB", "cargo": "Líder OP", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-09-05"}, {"nome": "Danielle Melo", "login": "danielle.melo@argotech.net.br", "departamento": "SWS", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-12-05"}, {"nome": "David Pereira", "login": "david.pereira@argotech.net.br", "departamento": "BVS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Diogo Salgado", "login": "diogo.salgado@argotech.net.br", "departamento": "SVB", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-05-20"}, {"nome": "Douglas Andrade", "login": "douglas.andrade@argotech.net.br", "departamento": "SCS/SR2", "cargo": "Líder Fin", "status": "Ativa", "licencas": "Microsoft 365 Business Basic+Microsoft Fabric (Free)", "qtd": 2, "convidado": false, "criada": "2024-09-17"}, {"nome": "Eduardo Medina", "login": "eduardo.medina@argotech.net.br", "departamento": "SVB", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Erica Soares", "login": "erica.soares@argotech.net.br", "departamento": "SCS", "cargo": "Executivo M&M", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-06-05"}, {"nome": "Fabiana Canuto", "login": "fabiana.canuto@argotech.net.br", "departamento": "SSL", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-08-19"}, {"nome": "Fabiano Batista", "login": "fabiano.batista@argotech.net.br", "departamento": "SSL", "cargo": "Líder OP", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-09-05"}, {"nome": "Fabiano Guedes", "login": "fabiano.guedes@argotech.net.br", "departamento": "SVB", "cargo": "Lider MKT", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2026-03-16"}, {"nome": "Fernanda Beanchine", "login": "fernanda.beanchine@argotech.net.br", "departamento": "SAS", "cargo": "Executivo M&M", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-02-29"}, {"nome": "Fernando Araujo", "login": "fernando.araujo@argotech.net.br", "departamento": "ECIA", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-06-14"}, {"nome": "Flavia David", "login": "flavia.david@argotech.net.br", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-08-09"}, {"nome": "Francisca Canuto", "login": "francisca.canuto@argotech.net.br", "departamento": "SCS", "cargo": "Superintendente", "status": "Ativa", "licencas": "Microsoft Power Apps Plan 2 Trial+Power BI Pro+Microsoft 365 Business Basic", "qtd": 3, "convidado": false, "criada": "2024-02-29"}, {"nome": "Geraldo Lima", "login": "geraldo.lima@argotech.net.br", "departamento": "Holding - Portfólio", "cargo": "Diretor de portfólio", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-02"}, {"nome": "Gleyson Bacchmi", "login": "gleyson.bacchmi@argotech.net.br", "departamento": "SOP", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-05-02"}, {"nome": "Henrique Moreira", "login": "henrique.moreira@argotech.net.br", "departamento": "SWS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-03-20"}, {"nome": "Hudson Almeida", "login": "hudson.almeida@argotech.net.br", "departamento": "SAS", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-03-11"}, {"nome": "Isabela Albuquerque", "login": "isabela.albuquerque@argotech.net.br", "departamento": "SAP", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Jeferson Boscolo", "login": "jeferson.boscolo@argotech.net.br", "departamento": "SWS", "cargo": "Líder OP", "status": "Ativa", "licencas": "Microsoft Fabric (Free)+Microsoft 365 Business Basic", "qtd": 2, "convidado": false, "criada": "2024-09-05"}, {"nome": "João França", "login": "joao.franca@argotech.net.br", "departamento": "SVB", "cargo": "Executivo Comercial", "status": "Ativa", "licencas": "Microsoft Fabric (Free)+Microsoft 365 Business Basic", "qtd": 2, "convidado": false, "criada": "2025-04-03"}, {"nome": "João Gabriel", "login": "joao.gabriel@argotech.net.br", "departamento": "SR2/POM", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Standard+Microsoft Fabric (Free)", "qtd": 2, "convidado": false, "criada": "2024-06-24"}, {"nome": "José Freitas", "login": "jose.freitas@argotech.net.br", "departamento": "SWS", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-09-01"}, {"nome": "Juliana Jaguaribe", "login": "juliana.jaguaribe@argotech.net.br", "departamento": "SCS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Karoline Albernaz", "login": "karoline.albernaz@argotech.net.br", "departamento": "SAP", "cargo": "Líder MKT", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-08-19"}, {"nome": "Leandro Aparecido", "login": "leandro.aparecido@argotech.net.br", "departamento": "SOP", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Leonardo Rebouças", "login": "leonardo.reboucas@argotech.net.br", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Microsoft Fabric (Free)", "qtd": 1, "convidado": false, "criada": "2025-03-18"}, {"nome": "Lídia Freitas", "login": "lidia.freitas@argotech.net.br", "departamento": "SCS", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-03-21"}, {"nome": "Luciana Campelo", "login": "luciana.campelo@argotech.net.br", "departamento": "SVB", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-02-29"}, {"nome": "Luciano Lima", "login": "luciano.lima@argotech.net.br", "departamento": "SAS", "cargo": "Líder OP", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-05"}, {"nome": "Luciano Rodolfo", "login": "luciano.rodolfo@argotech.net.br", "departamento": "SOP", "cargo": "Executivo M&M", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-02-29"}, {"nome": "Luis Henrique", "login": "luis.henrique@argotech.net.br", "departamento": "SWS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Luiz Mesquita", "login": "luiz.mesquita@argotech.net.br", "departamento": "SCS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-03-19"}, {"nome": "Manu Matheson", "login": "manu.matheson@argotech.net.br", "departamento": "", "cargo": "Líder Fin", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-08-07"}, {"nome": "Marcelle Couto", "login": "marcelle.couto@argotech.net.br", "departamento": "SVB", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-06-20"}, {"nome": "Mariangela Reis", "login": "mariangela.reis@argotech.net.br", "departamento": "SAS", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-02-29"}, {"nome": "Michelle Pimenta", "login": "michelle.pimenta@argotech.net.br", "departamento": "SCS", "cargo": "Líder OP", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-09-05"}, {"nome": "Rafael Gama", "login": "rafael.desativado@argotech.net.br", "departamento": "Holding", "cargo": "Diretor Portifólio ", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-06-05"}, {"nome": "Rafael Gama", "login": "rafael.gama@argotech.net.br", "departamento": "SVB", "cargo": "Líder Fin", "status": "Ativa", "licencas": "Microsoft Fabric (Free)", "qtd": 1, "convidado": false, "criada": "2025-01-10"}, {"nome": "Renata Correa", "login": "renata.correa@argotech.net.br", "departamento": "SAS", "cargo": "Líder MKT", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-08-19"}, {"nome": "Renata Ferreira", "login": "renata.ferreira@argotech.net.br", "departamento": "SCS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Robô Financeiro | ArgoTech", "login": "robo.financeiro@argotech.net.br", "departamento": "Holding", "cargo": "ArgoTech", "status": "Ativa", "licencas": "Microsoft 365 Business Standard+Microsoft Power Automate Free+Power Automate Premium", "qtd": 3, "convidado": false, "criada": "2025-02-21"}, {"nome": "Rodrigo Drummond", "login": "rodrigo.drummond@argotech.net.br", "departamento": "SWS", "cargo": "Executivo Comercial", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-07-31"}, {"nome": "Sala Canto Gandhi | Argoplan", "login": "Sala_canto_Gandhi@argotech.net.br", "departamento": "Recursos Adm", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-03-31"}, {"nome": "Sala Grande Platão | Argoplan", "login": "Sala_grande_Platao@argotech.net.br", "departamento": "Recursos Adm", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-03-11"}, {"nome": "Sala Meio Churchill | Argoplan", "login": "Sala_Meio_Churchill@argotech.net.br", "departamento": "Recursos Adm", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-03-11"}, {"nome": "Sheila Pinheiro", "login": "sheila.pinheiro@argotech.net.br", "departamento": "SCS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "Sileib Crespo", "login": "sileib.crespo@argotech.net.br", "departamento": "SCS", "cargo": "Executivo Comercial", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-10-22"}, {"nome": "Silmara Cavalcanti", "login": "silmara.cavalcanti@argotech.net.br", "departamento": "SAP", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "sr2pom Power Bi", "login": "sr2pom.bi@argotech.net.br", "departamento": "SR2POM", "cargo": "", "status": "Ativa", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2024-11-14"}, {"nome": "Taís Sena", "login": "tais.sena@argotech.net.br", "departamento": "SSL", "cargo": "Executivo Lojas", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2025-01-03"}, {"nome": "Thiago Araujo", "login": "thiago.araujo@argotech.net.br", "departamento": "SAS", "cargo": "Trainee", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-06"}, {"nome": "Thiago Ribeiro", "login": "thiago.ribeiro@argotech.net.br", "departamento": "SSL", "cargo": "Executivo M&M", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-02-02"}, {"nome": "Waleska Muniz", "login": "waleska.muniz@argotech.net.br", "departamento": "SWS", "cargo": "Executivo M&M", "status": "Ativa", "licencas": "Microsoft 365 Business Basic", "qtd": 1, "convidado": false, "criada": "2024-02-29"}, {"nome": "ZZ - Shared - Amanda Correia", "login": "amanda.correia@argotech.net.br", "departamento": "SR2/POM", "cargo": "Líder MKT", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-04-30"}, {"nome": "ZZ - Shared - Andre Camargo", "login": "andre.camargo@argotech.net.br", "departamento": "SDF", "cargo": "Líder OP", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-05"}, {"nome": "ZZ - Shared - Antonio Delgado", "login": "antonio.delgado@argotech.net.br", "departamento": "SAP", "cargo": "Líder OP", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-05"}, {"nome": "ZZ - Shared - Claudionor Rosário", "login": "claudionor.rosario@argotech.net.br", "departamento": "SWS", "cargo": "", "status": "Bloqueada", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2025-05-07"}, {"nome": "ZZ - Shared - Derli Cardim", "login": "derli.cardim@argotech.net.br", "departamento": "SVB", "cargo": "", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-17"}, {"nome": "ZZ - Shared - Donesca Brito", "login": "donesca.brito@argotech.net.br", "departamento": "SWS", "cargo": "", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-17"}, {"nome": "ZZ - Shared - Gabriel Cascon", "login": "gabriel.cascon@argotech.net.br", "departamento": "SDF", "cargo": "Trainee", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-05-28"}, {"nome": "ZZ - Shared - Harthur Moreira", "login": "harthur.moreira@argotech.net.br", "departamento": "SAP", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-12-13"}, {"nome": "ZZ - Shared - Jean Castro", "login": "jean.castro@argotech.net.br", "departamento": "SDF", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "ZZ - Shared - Jessica Carneiro", "login": "jessica.carneiro@argotech.net.br", "departamento": "BVS", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-01"}, {"nome": "ZZ - Shared - Lucas Moura", "login": "lucas.moura@argotech.net.br", "departamento": "SAP", "cargo": "", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-09-26"}, {"nome": "ZZ - Shared - Luciana Veiga", "login": "luciana.veiga@argotech.net.br", "departamento": "SAP", "cargo": "Líder Fin", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-18"}, {"nome": "ZZ - Shared - Luciano Wilde", "login": "luciano.wilde@argotech.net.br", "departamento": "SDF", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-03-15"}, {"nome": "ZZ - Shared - Marco Garzin", "login": "marco.garzin@argotech.net.br", "departamento": "SDF", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-04-01"}, {"nome": "ZZ - Shared - Mariana Rezende", "login": "mariana.rezende@argotech.net.br", "departamento": "SAP", "cargo": "Executivo M&M", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-05-09"}, {"nome": "ZZ - Shared - Mariane Moura", "login": "mariane.moura@argotech.net.br", "departamento": "SDF", "cargo": "Líder MKT", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-08-19"}, {"nome": "ZZ - Shared - Michelle Arantes", "login": "michelle.arantes@argotech.net.br", "departamento": "SAS", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-17"}, {"nome": "ZZ - Shared - Patricia Blank", "login": "patricia.blank@argotech.net.br", "departamento": "SOP", "cargo": "Líder OP", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-05"}, {"nome": "ZZ - Shared - Patricia Fernandes", "login": "patricia.fernandes@argotech.net.br", "departamento": "SDF", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-10-02"}, {"nome": "ZZ - Shared - Rafael Rocha", "login": "rafael.rocha@argotech.net.br", "departamento": "SSL", "cargo": "", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "ZZ - Shared - Reynaldo Miranda", "login": "reynaldo.miranda@argotech.net.br", "departamento": "SDF", "cargo": "", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-04-01"}, {"nome": "ZZ - Shared - Rodrigo Ferraz", "login": "rodrigo.ferraz@argotech.net.br", "departamento": "SDF", "cargo": "Líder Fin", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-18"}, {"nome": "ZZ - Shared - Sandra Mesquita", "login": "sandra.mesquita@argotech.net.br", "departamento": "SDF", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2025-10-02"}, {"nome": "ZZ - Shared - Taciana Souza", "login": "taciana.souza@argotech.net.br", "departamento": "SSL", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-09-17"}, {"nome": "ZZ - Shared - Vinicius Ucceli", "login": "vinicius.ucceli@argotech.net.br", "departamento": "BVS", "cargo": "Executivo M&M", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-12-12"}]};
+const kpis = [
+  {label:'Total de contas', value:D.total, sub:''},
+  {label:'Com licença', value:D.licensed, sub:((100*D.licensed/D.total).toFixed(0))+'% do total'},
+  {label:'Sem licença', value:D.unlicensed, sub:((100*D.unlicensed/D.total).toFixed(0))+'% do total'},
+  {label:'Ativas', value:D.active, sub:'login permitido'},
+  {label:'Bloqueadas', value:D.blocked, sub:'login impedido'},
+  {label:'Convidados', value:D.guests, sub:'UPN com #EXT#'},
+];
+const kpiGrid = document.getElementById('kpiGrid');
+kpis.forEach(k=>{
+  const div = document.createElement('div');
+  div.className = 'kpi';
+  div.innerHTML = `<div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div>`;
+  kpiGrid.appendChild(div);
+});
+
+const tbody = document.getElementById('accBody');
+const totalRow = document.getElementById('totalRow');
+const countTag = document.getElementById('countTag');
+const searchEl = document.getElementById('search');
+const statusEl = document.getElementById('statusFilter');
+const licEl = document.getElementById('licFilter');
+
+function licChips(lic) {
+  if (!lic || lic === 'Unlicensed') return '<span style="color:#999;">Sem licença</span>';
+  return lic.split('+').map(s=>`<span class="chip">${s}</span>`).join('');
+}
+
+function render() {
+  const q = searchEl.value.toLowerCase();
+  const st = statusEl.value;
+  const lic = licEl.value;
+  const rows = D.accounts.filter(a => {
+    if (st && a.status !== st) return false;
+    if (lic === 'com' && a.licencas === 'Unlicensed') return false;
+    if (lic === 'sem' && a.licencas !== 'Unlicensed') return false;
+    if (q) {
+      const hay = `${a.nome} ${a.login} ${a.departamento} ${a.cargo} ${a.licencas}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  tbody.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  rows.forEach(a=>{
+    const tr = document.createElement('tr');
+    const statusBadge = a.status === 'Ativa'
+      ? '<span class="badge ok">Ativa</span>'
+      : '<span class="badge bad">Bloqueada</span>';
+    const guestBadge = a.convidado ? ' <span class="badge guest">convidado</span>' : '';
+    tr.innerHTML = `
+      <td><strong>${a.nome}</strong>${guestBadge}</td>
+      <td>${a.login||''}</td>
+      <td>${a.departamento||''}</td>
+      <td>${a.cargo||''}</td>
+      <td class="num">${statusBadge}</td>
+      <td>${licChips(a.licencas)}</td>
+      <td class="num">${a.qtd}</td>`;
+    frag.appendChild(tr);
+  });
+  tbody.appendChild(frag);
+  countTag.textContent = `(${rows.length} de ${D.accounts.length})`;
+  const qtdSum = rows.reduce((sum,a)=>sum+(a.qtd||0), 0);
+  const licensedCount = rows.filter(a=>a.licencas !== 'Unlicensed').length;
+  totalRow.innerHTML = `
+    <td colspan="4">Total (${rows.length} contas exibidas)</td>
+    <td class="num">${licensedCount} com licença</td>
+    <td>&nbsp;</td>
+    <td class="num">${qtdSum}</td>`;
+}
+searchEl.addEventListener('input', render);
+statusEl.addEventListener('change', render);
+licEl.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Todas as Contas — Inventário Completo Microsoft 365</title>
+<style>
+:root{
+  --navy:#1F3864; --navy-light:#2E4E8C; --blue-pale:#D9E2F3;
+  --green:#2E7D32; --green-pale:#E4F3E6; --red:#C0392B; --red-pale:#FBE4E1;
+  --amber:#B8860B; --amber-pale:#FBF1D8;
+  --grey-text:#595959; --grey-line:#E3E3E3; --bg:#F4F6FA;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:#1a1a1a;}
+header{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:26px 40px;}
+header h1{margin:0 0 4px 0;font-size:23px;font-weight:700;}
+header p{margin:0;font-size:13px;color:#C9D6EE;}
+header a.back{color:#C9D6EE;text-decoration:none;font-size:13px;font-weight:600;}
+header a.back:hover{color:#fff;}
+main{padding:26px 40px 60px;max-width:1450px;margin:0 auto;}
+.card{background:#fff;border-radius:10px;border:1px solid var(--grey-line);padding:20px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);margin-bottom:20px;}
+.card h2{margin:0 0 14px 0;font-size:15px;color:var(--navy);font-weight:700;}
+.card h2 span{font-weight:400;color:var(--grey-text);font-size:12px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--grey-line);}
+th{background:var(--blue-pale);color:var(--navy);font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:.02em;position:sticky;top:0;}
+tbody tr:hover{background:#F8FAFD;}
+td.num, th.num{text-align:center;}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.badge.ok{background:var(--green-pale);color:var(--green);}
+.badge.bad{background:var(--red-pale);color:var(--red);}
+.badge.guest{background:var(--amber-pale);color:var(--amber);}
+.chip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:600;
+  background:var(--blue-pale);color:var(--navy);margin:1px 3px 1px 0;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px;}
+.kpi{background:#fff;border-radius:10px;padding:16px 14px;border:1px solid var(--grey-line);
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);}
+.kpi .label{font-size:11.5px;color:var(--grey-text);font-weight:600;text-transform:uppercase;
+  letter-spacing:.02em;margin-bottom:6px;}
+.kpi .value{font-size:26px;font-weight:700;color:var(--navy);}
+.kpi .sub{font-size:11.5px;color:var(--grey-text);margin-top:4px;}
+.kpi.alert .value{color:var(--green);}
+.kpi.alert.bad .value{color:var(--red);}
+footer{max-width:1450px;margin:0 auto;padding:0 40px 40px;font-size:11.5px;color:var(--grey-text);}
+footer ul{margin:6px 0 0 18px;padding:0;}
+footer li{margin-bottom:4px;}
+.badge.ok{background:var(--green-pale);color:var(--green);}
+.domain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+.domain-card{background:#fff;border-radius:12px;border:1px solid var(--grey-line);padding:22px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);text-decoration:none;color:inherit;display:block;
+  transition:transform .12s ease, box-shadow .12s ease;cursor:pointer;}
+.domain-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,56,100,0.14);
+  border-color:var(--navy-light);}
+.domain-card h3{margin:0 0 14px 0;font-size:17px;color:var(--navy);display:flex;
+  align-items:center;justify-content:space-between;word-break:break-all;}
+.domain-card h3 .arrow{color:var(--navy-light);font-size:18px;flex-shrink:0;margin-left:6px;}
+.domain-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.domain-stat .n{font-size:22px;font-weight:700;color:var(--navy);}
+.domain-stat .l{font-size:11px;color:var(--grey-text);text-transform:uppercase;letter-spacing:.02em;}
+.bar{height:8px;border-radius:5px;background:var(--blue-pale);overflow:hidden;margin-top:4px;}
+.bar > div{height:100%;background:var(--navy-light);}
+.domain-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--grey-line);}
+.domain-card .foot .l{font-size:11px;color:var(--grey-text);text-transform:none;letter-spacing:normal;}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+.toolbar input, .toolbar select{padding:8px 12px;border:1px solid var(--grey-line);border-radius:7px;
+  font-family:Arial, sans-serif;font-size:13px;}
+.toolbar input{flex:1;min-width:220px;}
+.company-footer{
+  max-width:1450px;margin:24px auto 0;padding:16px 40px;
+  border-top:2px solid var(--navy);
+  font-size:12px;color:var(--navy);font-weight:700;
+  text-align:center;letter-spacing:.02em;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Inventário Completo de Contas — Microsoft 365</h1>
+  <p>34 domínios &middot; 1403 contas &middot; Gerado em 13/08/2026 &middot; Preparado por Marco Viana</p>
+</header>
+<main>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Total de contas</div><div class="value">1403</div><div class="sub">todos os domínios</div></div>
+    <div class="kpi"><div class="label">Domínios</div><div class="value">34</div><div class="sub">distintos no tenant</div></div>
+    <div class="kpi"><div class="label">Com licença</div><div class="value">710</div><div class="sub">51% do total</div></div>
+    <div class="kpi"><div class="label">Sem licença</div><div class="value">693</div><div class="sub">49% do total</div></div>
+    <div class="kpi"><div class="label">Ativas</div><div class="value">1007</div><div class="sub">login permitido</div></div>
+    <div class="kpi"><div class="label">Bloqueadas</div><div class="value">396</div><div class="sub">login impedido</div></div>
+    <div class="kpi"><div class="label">Licenças atribuídas</div><div class="value">1002</div><div class="sub">soma de todos os produtos, 710 contas licenciadas</div></div>
+    <div class="kpi alert bad"><div class="label">Bloqueada + licença</div><div class="value">4</div><div class="sub">revisar imediatamente</div></div>
+    <div class="kpi"><div class="label">Convidados</div><div class="value">202</div><div class="sub">UPN com #EXT#</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:6px;padding-bottom:6px;">
+    <h2 style="margin-bottom:4px;">Domínios <span>clique em um card para ver todas as contas daquele domínio</span></h2>
+  </div>
+
+  <div class="domain-grid">
+    
+<a class="domain-card" href="portalargo-onmicrosoft-com.html">
+  <h3>portalargo.onmicrosoft.com <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">140</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">0</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">0</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">0</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:100%;"></div></div>
+  <div class="foot">
+    <span class="l">140 ativas / 0 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="argoplan-com.html">
+  <h3>argoplan.com <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">131</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">79</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">186</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">33</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:75%;"></div></div>
+  <div class="foot">
+    <span class="l">98 ativas / 33 bloqueadas</span>
+    <span class="badge bad">2 alerta</span>
+  </div>
+</a>
+
+<a class="domain-card" href="argotech-net-br.html">
+  <h3>argotech.net.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">94</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">41</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">51</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">38</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:60%;"></div></div>
+  <div class="foot">
+    <span class="l">56 ativas / 38 bloqueadas</span>
+    <span class="badge bad">1 alerta</span>
+  </div>
+</a>
+
+<a class="domain-card" href="powersul-onmicrosoft-com.html">
+  <h3>powersul.onmicrosoft.com <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">79</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">8</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">15</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">5</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:94%;"></div></div>
+  <div class="foot">
+    <span class="l">74 ativas / 5 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="pracanovashopping-com-br.html">
+  <h3>pracanovashopping.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">60</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">31</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">33</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">29</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:52%;"></div></div>
+  <div class="foot">
+    <span class="l">31 ativas / 29 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingd-com-br.html">
+  <h3>shoppingd.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">56</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">20</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">24</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">34</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:39%;"></div></div>
+  <div class="foot">
+    <span class="l">22 ativas / 34 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="campinasshopping-com-br.html">
+  <h3>campinasshopping.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">55</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">27</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">35</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">28</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:49%;"></div></div>
+  <div class="foot">
+    <span class="l">27 ativas / 28 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingvaledoaco-com-br.html">
+  <h3>shoppingvaledoaco.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">52</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">30</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">33</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">21</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:60%;"></div></div>
+  <div class="foot">
+    <span class="l">31 ativas / 21 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="montesclarosshopping-com-br.html">
+  <h3>montesclarosshopping.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">51</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">38</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">40</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">13</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:75%;"></div></div>
+  <div class="foot">
+    <span class="l">38 ativas / 13 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="itaboraiplaza-com-br.html">
+  <h3>itaboraiplaza.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">50</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">21</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">31</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">28</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:44%;"></div></div>
+  <div class="foot">
+    <span class="l">22 ativas / 28 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="pracanovaaracatuba-com-br.html">
+  <h3>pracanovaaracatuba.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">44</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">22</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">25</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">14</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:68%;"></div></div>
+  <div class="foot">
+    <span class="l">30 ativas / 14 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingtreslagoas-com-br.html">
+  <h3>shoppingtreslagoas.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">40</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">23</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">32</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">17</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:58%;"></div></div>
+  <div class="foot">
+    <span class="l">23 ativas / 17 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="prudenshopping-com-br.html">
+  <h3>prudenshopping.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">39</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">29</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">33</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">9</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:77%;"></div></div>
+  <div class="foot">
+    <span class="l">30 ativas / 9 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="nortesulplaza-com-br.html">
+  <h3>nortesulplaza.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">38</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">29</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">43</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">9</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:76%;"></div></div>
+  <div class="foot">
+    <span class="l">29 ativas / 9 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="taquaraplaza-com-br.html">
+  <h3>taquaraplaza.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">36</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">22</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">25</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">13</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:64%;"></div></div>
+  <div class="foot">
+    <span class="l">23 ativas / 13 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingsetelagoas-com-br.html">
+  <h3>shoppingsetelagoas.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">34</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">25</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">48</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">0</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:100%;"></div></div>
+  <div class="foot">
+    <span class="l">34 ativas / 0 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="voguesquare-com-br.html">
+  <h3>voguesquare.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">34</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">22</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">28</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">9</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:74%;"></div></div>
+  <div class="foot">
+    <span class="l">25 ativas / 9 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingparkeuropeu-com-br.html">
+  <h3>shoppingparkeuropeu.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">33</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">21</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">28</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">6</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:82%;"></div></div>
+  <div class="foot">
+    <span class="l">27 ativas / 6 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingparklagos-com-br.html">
+  <h3>shoppingparklagos.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">33</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">29</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">39</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">4</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:88%;"></div></div>
+  <div class="foot">
+    <span class="l">29 ativas / 4 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="multicenteritaipu-com-br.html">
+  <h3>multicenteritaipu.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">31</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">21</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">22</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">9</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:71%;"></div></div>
+  <div class="foot">
+    <span class="l">22 ativas / 9 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="boavistashopping-com-br.html">
+  <h3>boavistashopping.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">31</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">25</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">31</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">1</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:97%;"></div></div>
+  <div class="foot">
+    <span class="l">30 ativas / 1 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingparksul-com-br.html">
+  <h3>shoppingparksul.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">29</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">26</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">47</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">3</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:90%;"></div></div>
+  <div class="foot">
+    <span class="l">26 ativas / 3 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="argoadm-com-br.html">
+  <h3>argoadm.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">28</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">1</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">1</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">12</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:57%;"></div></div>
+  <div class="foot">
+    <span class="l">16 ativas / 12 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="rio2pom-com-br.html">
+  <h3>rio2pom.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">27</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">18</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">32</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">9</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:67%;"></div></div>
+  <div class="foot">
+    <span class="l">18 ativas / 9 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="ourinhosplaza-com-br.html">
+  <h3>ourinhosplaza.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">26</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">26</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">27</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">0</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:100%;"></div></div>
+  <div class="foot">
+    <span class="l">26 ativas / 0 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingrioverdego-com-br.html">
+  <h3>shoppingrioverdego.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">23</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">12</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">14</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">12</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:48%;"></div></div>
+  <div class="foot">
+    <span class="l">11 ativas / 12 bloqueadas</span>
+    <span class="badge bad">1 alerta</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingcrystal-com-br.html">
+  <h3>shoppingcrystal.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">23</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">10</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">14</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">11</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:52%;"></div></div>
+  <div class="foot">
+    <span class="l">12 ativas / 11 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="patiocentralshopping-com.html">
+  <h3>patiocentralshopping.com <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">22</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">17</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">20</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">5</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:77%;"></div></div>
+  <div class="foot">
+    <span class="l">17 ativas / 5 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="replan-net-br.html">
+  <h3>replan.net.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">17</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">2</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">2</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">15</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:12%;"></div></div>
+  <div class="foot">
+    <span class="l">2 ativas / 15 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppingserradourada-com-br.html">
+  <h3>shoppingserradourada.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">16</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">10</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">11</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">3</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:81%;"></div></div>
+  <div class="foot">
+    <span class="l">13 ativas / 3 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="jatahyshopping-com-br.html">
+  <h3>jatahyshopping.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">15</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">12</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">13</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">3</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:80%;"></div></div>
+  <div class="foot">
+    <span class="l">12 ativas / 3 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="ecovalleshopping-com-br.html">
+  <h3>ecovalleshopping.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">13</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">10</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">15</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">3</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:77%;"></div></div>
+  <div class="foot">
+    <span class="l">10 ativas / 3 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="shoppinglagoasanta-com.html">
+  <h3>shoppinglagoasanta.com <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">2</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">2</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">2</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">0</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:100%;"></div></div>
+  <div class="foot">
+    <span class="l">2 ativas / 0 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+<a class="domain-card" href="argopar-com-br.html">
+  <h3>argopar.com.br <span class="arrow">&rarr;</span></h3>
+  <div class="domain-stats">
+    <div class="domain-stat"><div class="n">1</div><div class="l">Total de contas</div></div>
+    <div class="domain-stat"><div class="n">1</div><div class="l">Contas c/ licença</div></div>
+    <div class="domain-stat"><div class="n">2</div><div class="l">Licenças atribuídas</div></div>
+    <div class="domain-stat"><div class="n">0</div><div class="l">Bloqueadas</div></div>
+  </div>
+  <div class="l">Ativas x Bloqueadas</div>
+  <div class="bar"><div style="width:100%;"></div></div>
+  <div class="foot">
+    <span class="l">1 ativas / 0 bloqueadas</span>
+    <span class="badge ok">OK</span>
+  </div>
+</a>
+
+  </div>
+</main>
+<footer>
+  <strong>Observações</strong>
+  <ul>
+    <li>Este painel mostra <strong>todas</strong> as contas do tenant, de todos os domínios — sem os filtros de licença gratuita e conta de convidado aplicados no painel gerencial dos 7 shoppings.</li>
+    <li>Fonte: exportação Microsoft 365 Admin Center de 13/08/2026.</li>
+    <li>Um CSV com o mesmo conteúdo está na mesma pasta deste arquivo.</li>
+  </ul>
+</footer>
+<div class="company-footer">Nervia Tecnologia de Informação</div>
+</body>
+</html>

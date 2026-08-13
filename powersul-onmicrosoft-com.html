@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>powersul.onmicrosoft.com — Todas as Contas</title>
+<style>
+:root{
+  --navy:#1F3864; --navy-light:#2E4E8C; --blue-pale:#D9E2F3;
+  --green:#2E7D32; --green-pale:#E4F3E6; --red:#C0392B; --red-pale:#FBE4E1;
+  --amber:#B8860B; --amber-pale:#FBF1D8;
+  --grey-text:#595959; --grey-line:#E3E3E3; --bg:#F4F6FA;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:#1a1a1a;}
+header{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:26px 40px;}
+header h1{margin:0 0 4px 0;font-size:23px;font-weight:700;}
+header p{margin:0;font-size:13px;color:#C9D6EE;}
+header a.back{color:#C9D6EE;text-decoration:none;font-size:13px;font-weight:600;}
+header a.back:hover{color:#fff;}
+main{padding:26px 40px 60px;max-width:1450px;margin:0 auto;}
+.card{background:#fff;border-radius:10px;border:1px solid var(--grey-line);padding:20px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);margin-bottom:20px;}
+.card h2{margin:0 0 14px 0;font-size:15px;color:var(--navy);font-weight:700;}
+.card h2 span{font-weight:400;color:var(--grey-text);font-size:12px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--grey-line);}
+th{background:var(--blue-pale);color:var(--navy);font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:.02em;position:sticky;top:0;}
+tbody tr:hover{background:#F8FAFD;}
+td.num, th.num{text-align:center;}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.badge.ok{background:var(--green-pale);color:var(--green);}
+.badge.bad{background:var(--red-pale);color:var(--red);}
+.badge.guest{background:var(--amber-pale);color:var(--amber);}
+.chip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:600;
+  background:var(--blue-pale);color:var(--navy);margin:1px 3px 1px 0;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px;}
+.kpi{background:#fff;border-radius:10px;padding:16px 14px;border:1px solid var(--grey-line);
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);}
+.kpi .label{font-size:11.5px;color:var(--grey-text);font-weight:600;text-transform:uppercase;
+  letter-spacing:.02em;margin-bottom:6px;}
+.kpi .value{font-size:26px;font-weight:700;color:var(--navy);}
+.kpi .sub{font-size:11.5px;color:var(--grey-text);margin-top:4px;}
+.kpi.alert .value{color:var(--green);}
+.kpi.alert.bad .value{color:var(--red);}
+footer{max-width:1450px;margin:0 auto;padding:0 40px 40px;font-size:11.5px;color:var(--grey-text);}
+footer ul{margin:6px 0 0 18px;padding:0;}
+footer li{margin-bottom:4px;}
+.badge.ok{background:var(--green-pale);color:var(--green);}
+.domain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+.domain-card{background:#fff;border-radius:12px;border:1px solid var(--grey-line);padding:22px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);text-decoration:none;color:inherit;display:block;
+  transition:transform .12s ease, box-shadow .12s ease;cursor:pointer;}
+.domain-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,56,100,0.14);
+  border-color:var(--navy-light);}
+.domain-card h3{margin:0 0 14px 0;font-size:17px;color:var(--navy);display:flex;
+  align-items:center;justify-content:space-between;word-break:break-all;}
+.domain-card h3 .arrow{color:var(--navy-light);font-size:18px;flex-shrink:0;margin-left:6px;}
+.domain-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.domain-stat .n{font-size:22px;font-weight:700;color:var(--navy);}
+.domain-stat .l{font-size:11px;color:var(--grey-text);text-transform:uppercase;letter-spacing:.02em;}
+.bar{height:8px;border-radius:5px;background:var(--blue-pale);overflow:hidden;margin-top:4px;}
+.bar > div{height:100%;background:var(--navy-light);}
+.domain-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--grey-line);}
+.domain-card .foot .l{font-size:11px;color:var(--grey-text);text-transform:none;letter-spacing:normal;}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+.toolbar input, .toolbar select{padding:8px 12px;border:1px solid var(--grey-line);border-radius:7px;
+  font-family:Arial, sans-serif;font-size:13px;}
+.toolbar input{flex:1;min-width:220px;}
+.company-footer{
+  max-width:1450px;margin:24px auto 0;padding:16px 40px;
+  border-top:2px solid var(--navy);
+  font-size:12px;color:var(--navy);font-weight:700;
+  text-align:center;letter-spacing:.02em;
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; Voltar ao painel completo</a>
+  <h1 style="margin-top:8px;">powersul.onmicrosoft.com</h1>
+  <p>Inventário completo Microsoft 365 &middot; Gerado em 13/08/2026</p>
+</header>
+<main>
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="card">
+    <h2>Lista completa de contas <span id="countTag"></span></h2>
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Buscar por nome, login, departamento, cargo ou licença...">
+      <select id="statusFilter">
+        <option value="">Todos os status</option>
+        <option value="Ativa">Ativa</option>
+        <option value="Bloqueada">Bloqueada</option>
+      </select>
+      <select id="licFilter">
+        <option value="">Com ou sem licença</option>
+        <option value="com">Com licença</option>
+        <option value="sem">Sem licença</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="accTable">
+        <thead>
+          <tr>
+            <th>Nome</th><th>Login</th><th>Departamento</th><th>Cargo</th>
+            <th class="num">Status</th><th>Licenças</th><th class="num">Qtd.</th>
+          </tr>
+        </thead>
+        <tbody id="accBody"></tbody>
+        <tfoot><tr id="totalRow" style="font-weight:700;background:#F8FAFD;"></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>
+  <strong>Observações</strong>
+  <ul>
+    <li>Este painel mostra <strong>todas</strong> as contas deste domínio, sem filtro de licença gratuita ou de conta de convidado.</li>
+    <li>Contas de convidado (#EXT# no login) aparecem com a etiqueta "convidado".</li>
+  </ul>
+</footer>
+<div class="company-footer">Nervia Tecnologia de Informação</div>
+<script>
+const D = {"total": 79, "licensed": 8, "unlicensed": 71, "active": 74, "blocked": 5, "guests": 62, "accounts": [{"nome": "alexandre.xavier", "login": "alexandre.xavier_aparecidashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "allan.andrade", "login": "allan.andrade_westshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Amanda Alexandre", "login": "amanda.alexandre_centershoppingrio.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Andre Camargo", "login": "andre.camargo_dfplazashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Andreia Pontes", "login": "andreia.pontes_westshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Antonio Delgado", "login": "antonio.delgado_aparecidashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "ArgoTech", "login": "argotech@powersul.onmicrosoft.com", "departamento": "Holding - ArgoTech", "cargo": "Super", "status": "Ativa", "licencas": "Microsoft 365 Business Basic+Power BI Pro+Microsoft Power Automate Free+Microsoft Fabric (Free)+Microsoft Power Apps Plan 2 Trial+Microsoft Power Apps for Developer", "qtd": 6, "convidado": false, "criada": "2020-08-18"}, {"nome": "Beatriz Silva", "login": "beatriz.silva_boavistashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-05-19"}, {"nome": "bruna.faria", "login": "bruna.faria_parkeuropeu.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "bruna.ferrarezi", "login": "bruna.ferrarezi_shoppingviabrasil.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Bruno Eduardo Finotti Guarnieri", "login": "bruno.guarnieri_boavistashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-06-17"}, {"nome": "carla.maria", "login": "carla.maria_shoppingviabrasil.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "carlos.santos", "login": "carlos.santos_shoppingviabrasil.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "carolina.raposo", "login": "carolina.raposo_centershoppingrio.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "charles.nascimento", "login": "charles.nascimento_shoppingviabrasil.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Claudionor Rosário", "login": "claudionor.rosario_westshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Daniela Tambosi", "login": "daniela.tambosi@powersul.onmicrosoft.com", "departamento": "SHD", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "danielle.melo", "login": "danielle.melo_westshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "derli.cardim", "login": "derli.cardim_shoppingviabrasil.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "diogo.salgado", "login": "diogo.salgado_shoppingviabrasil.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "donesca.brito", "login": "donesca.brito_westshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Douglas Andrade", "login": "douglas.andrade_centershoppingrio.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Eduarda Brandão", "login": "eduarda.brandao_argoadm.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "Trainee", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2024-01-02"}, {"nome": "fernanda.beanchine", "login": "fernanda.beanchine_americasshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Francisca Canuto", "login": "francisca.canuto_centershoppingrio.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "gabriel.cascon", "login": "gabriel.cascon_dfplazashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "giovani.santos", "login": "giovani.santos_parkeuropeu.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "giulia.ronchi", "login": "giulia.ronchi_parkeuropeu.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "gleyson.bacchmi", "login": "gleyson.bacchmi_ourinhosplaza.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Harthur Moreira", "login": "harthur.moreira_aparecidashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Hudson Almeida", "login": "hudson.almeida_americasshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "isabela.albuquerque", "login": "isabela.albuquerque_aparecidashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Jean Castro", "login": "jean.castro_dfplazashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "João Gabriel", "login": "joao.gabriel_rio2pom.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-06-23"}, {"nome": "Jonathan Diniz", "login": "jonathan.diniz_argoadm.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2023-11-06"}, {"nome": "jose.carlos", "login": "jose.carlos_prudenshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "juliana.bastos", "login": "juliana.bastos_prudenshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "juliene.veronezi", "login": "juliene.veronezi_parkeuropeu.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Leonardo Hermeto da Costa Mendes", "login": "leonardo.hermeto_groupsoftware.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-04-16"}, {"nome": "lidia.freitas", "login": "lidia.freitas_centershoppingrio.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Lilian Kelmer", "login": "lilian.kelmer@powersul.onmicrosoft.com", "departamento": "", "cargo": "KA", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-03-01"}, {"nome": "luciana.veiga", "login": "luciana.veiga_aparecidashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "luciano.lima", "login": "luciano.lima_americasshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "luciano.rodolfo", "login": "luciano.rodolfo_ourinhosplaza.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "luciano.wilde", "login": "luciano.wilde_dfplazashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "marcelo.coletes", "login": "marcelo.coletes_prudenshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "marcelotostes", "login": "marcelotostes_outlook.com#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-09-24"}, {"nome": "Márcio Costa", "login": "marcio.costa@powersul.onmicrosoft.com", "departamento": "SSL", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-02"}, {"nome": "mariana.rezende", "login": "mariana.rezende_aparecidashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Mariane Moura", "login": "mariane.moura_dfplazashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "mariangela.reis", "login": "mariangela.reis_americasshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "mateus.santos", "login": "mateus.santos_parkeuropeu.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Michele Almeida", "login": "michele.almeida@powersul.onmicrosoft.com", "departamento": "SVB", "cargo": "Superintendente", "status": "Ativa", "licencas": "Microsoft Power Apps Plan 2 Trial+Power BI Pro+Microsoft 365 Business Basic", "qtd": 3, "convidado": false, "criada": "2024-02-29"}, {"nome": "Michelle Pimenta", "login": "michelle.pimenta_centershoppingrio.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "michelle.arantes", "login": "michelle.arantes_americasshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "mikael.almeida", "login": "mikael.almeida_taquaraplaza.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "STQ", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-06-17"}, {"nome": "Nikolas Sucadorni Correa", "login": "nikolas.correa_groupsoftware.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-04-16"}, {"nome": "Patricia Cunha", "login": "patricia.cunha_argoadm.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2023-11-29"}, {"nome": "rafael.gama", "login": "rafael.gama_argoadm.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2024-07-15"}, {"nome": "Raphael Schuback", "login": "raphael.schuback_argoadm.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2023-04-05"}, {"nome": "Raphael Schuback", "login": "raphael.schuback@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2023-04-05"}, {"nome": "renata.correa", "login": "renata.correa_americasshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "reynaldo.miranda", "login": "reynaldo.miranda_aparecidashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Rodrigo Ferraz", "login": "rodrigo.ferraz_dfplazashopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "SAS BI", "login": "sas.bi@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2023-11-06"}, {"nome": "SCS BI", "login": "scs.bi@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2023-11-06"}, {"nome": "SOP PowerBi", "login": "sop.bi@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2023-07-18"}, {"nome": "SSL PowerBi", "login": "ssl.bi@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2023-05-30"}, {"nome": "SVB BI", "login": "svb.bi@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2023-11-06"}, {"nome": "SWS BI", "login": "sws.bi@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Power BI Pro", "qtd": 1, "convidado": false, "criada": "2023-11-06"}, {"nome": "thiago.araujo", "login": "thiago.araujo_americasshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Waleska Muniz", "login": "waleska.muniz_westshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "walter.cardoso", "login": "walter.cardoso_prudenshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "Windows 365 BPRT Permanent User", "login": "package_9c0b269a-ab8e-4f7d-bfe6-9a51538d55d0@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2022-10-26"}, {"nome": "yara.souza", "login": "yara.souza_prudenshopping.com.br#EXT#@powersul.onmicrosoft.com", "departamento": "", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": true, "criada": "2025-07-11"}, {"nome": "ZZ - Shared - Eduardo Carlier", "login": "eduardo.carlier@powersul.onmicrosoft.com", "departamento": "Holding", "cargo": "Diretoria Comercial", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "ZZ - Shared - Flavia Freire", "login": "flavia.freire@powersul.onmicrosoft.com", "departamento": "SWS", "cargo": "", "status": "Ativa", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}, {"nome": "ZZ - Shared - José Victor", "login": "jose.victor@powersul.onmicrosoft.com", "departamento": "SIP", "cargo": "Executivo Lojas", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-03-05"}, {"nome": "ZZ - Shared - Marcelo Krob", "login": "marcelo.krob@powersul.onmicrosoft.com", "departamento": "BVS", "cargo": "", "status": "Bloqueada", "licencas": "Unlicensed", "qtd": 0, "convidado": false, "criada": "2024-02-29"}]};
+const kpis = [
+  {label:'Total de contas', value:D.total, sub:''},
+  {label:'Com licença', value:D.licensed, sub:((100*D.licensed/D.total).toFixed(0))+'% do total'},
+  {label:'Sem licença', value:D.unlicensed, sub:((100*D.unlicensed/D.total).toFixed(0))+'% do total'},
+  {label:'Ativas', value:D.active, sub:'login permitido'},
+  {label:'Bloqueadas', value:D.blocked, sub:'login impedido'},
+  {label:'Convidados', value:D.guests, sub:'UPN com #EXT#'},
+];
+const kpiGrid = document.getElementById('kpiGrid');
+kpis.forEach(k=>{
+  const div = document.createElement('div');
+  div.className = 'kpi';
+  div.innerHTML = `<div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div>`;
+  kpiGrid.appendChild(div);
+});
+
+const tbody = document.getElementById('accBody');
+const totalRow = document.getElementById('totalRow');
+const countTag = document.getElementById('countTag');
+const searchEl = document.getElementById('search');
+const statusEl = document.getElementById('statusFilter');
+const licEl = document.getElementById('licFilter');
+
+function licChips(lic) {
+  if (!lic || lic === 'Unlicensed') return '<span style="color:#999;">Sem licença</span>';
+  return lic.split('+').map(s=>`<span class="chip">${s}</span>`).join('');
+}
+
+function render() {
+  const q = searchEl.value.toLowerCase();
+  const st = statusEl.value;
+  const lic = licEl.value;
+  const rows = D.accounts.filter(a => {
+    if (st && a.status !== st) return false;
+    if (lic === 'com' && a.licencas === 'Unlicensed') return false;
+    if (lic === 'sem' && a.licencas !== 'Unlicensed') return false;
+    if (q) {
+      const hay = `${a.nome} ${a.login} ${a.departamento} ${a.cargo} ${a.licencas}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  tbody.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  rows.forEach(a=>{
+    const tr = document.createElement('tr');
+    const statusBadge = a.status === 'Ativa'
+      ? '<span class="badge ok">Ativa</span>'
+      : '<span class="badge bad">Bloqueada</span>';
+    const guestBadge = a.convidado ? ' <span class="badge guest">convidado</span>' : '';
+    tr.innerHTML = `
+      <td><strong>${a.nome}</strong>${guestBadge}</td>
+      <td>${a.login||''}</td>
+      <td>${a.departamento||''}</td>
+      <td>${a.cargo||''}</td>
+      <td class="num">${statusBadge}</td>
+      <td>${licChips(a.licencas)}</td>
+      <td class="num">${a.qtd}</td>`;
+    frag.appendChild(tr);
+  });
+  tbody.appendChild(frag);
+  countTag.textContent = `(${rows.length} de ${D.accounts.length})`;
+  const qtdSum = rows.reduce((sum,a)=>sum+(a.qtd||0), 0);
+  const licensedCount = rows.filter(a=>a.licencas !== 'Unlicensed').length;
+  totalRow.innerHTML = `
+    <td colspan="4">Total (${rows.length} contas exibidas)</td>
+    <td class="num">${licensedCount} com licença</td>
+    <td>&nbsp;</td>
+    <td class="num">${qtdSum}</td>`;
+}
+searchEl.addEventListener('input', render);
+statusEl.addEventListener('change', render);
+licEl.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
